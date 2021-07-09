@@ -34,19 +34,24 @@ static long compute_product(const long_list_t *numbers)
 
 int main(int ac, const char *const av[])
 {
+    // Create the list
     long_list_t *numbers = generic_list_create(NULL);
 
+    // Add all arguments converted to numbers
     for (int i = 1; i < ac; ++i) {
         generic_list_push_back(numbers, strtol(av[i], NULL, 10), long);
     }
+    // Show numbers registered in list
     printf("Numbers registered:\n");
     list_foreach(node, numbers) {
         printf("%ld%s", NODE_DATA(node, long), (node->next) ? ", " : "\n");
     }
 
+    // Do some actions with the list
     printf("Sum: %ld\n", compute_sum(numbers));
     printf("Product: %ld\n", compute_product(numbers));
 
+    // Free all allocated memory
     generic_list_destroy(numbers);
     return (0);
 }
