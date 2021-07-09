@@ -101,11 +101,11 @@ typedef struct user
     char *description;
 } user_t;
 
-static int add_new_user(list_t *all_users, const char *username, unsigned int age, const char *description)
+static int add_new_user(list_t *all_users, const char *name, unsigned int age, const char *description)
 {
     user_t user;
 
-    user.name = strdup(username);
+    user.name = strdup(name);
     user.age = age;
     user.description = strdup(description);
     return generic_list_push_back(all_users, user, user_t);
