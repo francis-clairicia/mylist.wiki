@@ -7,6 +7,24 @@ list_t *generic_list_create(node_dtor_t destructor);
 ```
 The `generic_list_create` function will allocate a new list structure.
 
+## Destruction
+```c
+void generic_list_destroy(list_t *list);
+```
+This function, in addition to call `list_clear` to delete all the nodes, will `free` the structure allocated by `generic_list_create`.
+```c
+int main(void)
+{
+    list_t *list = generic_list_create(NULL);
+
+    /* Do some stuff */
+
+    generic_list_destroy(list);
+
+    /* 'list' can no longer be used */
+}
+```
+
 ## Node data destructor
 The `destructor` must be a function to use to free a node data stored in the list when a node is destroyed (by `list_pop` for example).
 
@@ -145,22 +163,4 @@ Hello I'm Franck, a simple guy !
 John died at 23 year(s)-old
 Jack died at 42 year(s)-old
 Franck died at 56 year(s)-old
-```
-
-## Destruction
-```c
-void generic_list_destroy(list_t *list);
-```
-This function, in addition to call `list_clear` to delete all the nodes, will `free` the structure allocated by `generic_list_create`.
-```c
-int main(void)
-{
-    list_t *list = generic_list_create(NULL);
-
-    /* Do some stuff */
-
-    generic_list_destroy(list);
-
-    /* 'list' can no longer be used */
-}
 ```
