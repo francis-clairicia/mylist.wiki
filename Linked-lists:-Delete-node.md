@@ -9,6 +9,9 @@
 There 5 macros are used to delete one or all node(s) in a list, returning `void`.
 
 ## `list_pop_front`
+```c
+#define list_pop_front(list)
+```
 Will delete the first node (if there is one).
 ```c
 int main(void)
@@ -27,6 +30,9 @@ int main(void)
 ```
 
 ## `list_pop_back`
+```c
+#define list_pop_back(list)
+```
 Will delete the last node (if there is one).
 ```c
 int main(void)
@@ -45,6 +51,9 @@ int main(void)
 ```
 
 ## `list_pop`
+```c
+#define list_pop(list, index)
+```
 Will delete a node at a given index if a node is present at that index.
 ### Positive indexes
 ```c
@@ -98,6 +107,9 @@ int main(void)
 ```
 
 ## `list_clear`
+```c
+#define list_clear(list)
+```
 Will delete all the nodes contained in a linked list.
 The order of deletion (from beginning to end or from end to beginning) depends on the implementation.
 
