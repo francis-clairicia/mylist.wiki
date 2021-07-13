@@ -1,4 +1,4 @@
-# Generic linked lists - Memory handling
+# Generic linked lists - Memory management
 ## Initialization
 ```c
 typedef void (*node_dtor_t)(void *);
