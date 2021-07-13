@@ -2,9 +2,14 @@
 ```c
 #define generic_list_find(list, data, type)
 #define generic_list_find_cmp(list, data, type, comparator)
+#define generic_list_contains(list, data, type)
 ```
 ## Description
-These 2 macros are used to find a data in a generic list, returning a `const node_t *`.
+These 3 macros are used to find a data in a generic list.
+
+`generic_list_find` and `generic_list_find_cmp` return a `const node_t *`.
+
+`generic_list_contains` returns an `int`.
 
 ## `generic_list_find`
 ```c
@@ -192,6 +197,41 @@ int main(void)
     generic_list_destroy(list);
     return (0);
 }
+```
+
+## `generic_list_contains`
+```c
+#define generic_list_contains(list, data, type)
+```
+Will find a data in a generic list and return `LIST_TRUE` if the data was found, `LIST_FALSE` otherwise.
+```c
+#define BOOL_STR(v) ((!(v)) ? "false" : "true")
+
+static void print_found_value(const list_t *list, int value)
+{
+    printf("%d in list: %s\n", value, BOOL_STR(generic_list_contains(list, value, int)));
+}
+
+int main(void)
+{
+    list_t *list = generic_list_create(NULL);
+
+    generic_list_push_back(list, 5, int);
+    generic_list_push_back(list, 27, int);
+    generic_list_push_back(list, -4, int);
+
+    print_found_value(list, 5);
+    print_found_value(list, 40);
+
+    generic_list_destroy(list);
+    return (0);
+}
+```
+Output:
+```
+$> ./a.out
+5 in list: true
+40 in list: false
 ```
 
 # Generic linked lists - Remove data
