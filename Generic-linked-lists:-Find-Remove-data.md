@@ -21,8 +21,10 @@ int main(void)
     generic_list_push_back(list, 27, int);
     generic_list_push_back(list, -4, int);
 
-    printf("node pointer: %p\n", generic_list_find(list, 5, int)); // "node pointer: {the first node address}"
-    printf("node pointer: %p\n", generic_list_find(list, 42, int)); // "node pointer: (nil)"
+    printf("node pointer: %p\n", generic_list_find(list, 5, int));
+    // "node pointer: {the first node address}"
+    printf("node pointer: %p\n", generic_list_find(list, 42, int));
+    // "node pointer: (nil)"
 
     generic_list_destroy(list);
     return (0);
@@ -39,8 +41,10 @@ int main(void)
     generic_list_push_back(list, 27, int);
     generic_list_push_back(list, -4, int);
 
-    printf("node pointer: %p\n", generic_list_find(list, 5, unsigned int)); // "node pointer: {the first node address}"
-    printf("node pointer: %p\n", generic_list_find(list, 5, long int)); // "node pointer: (nil)"
+    printf("node pointer: %p\n", generic_list_find(list, 5, unsigned int));
+    // "node pointer: {the first node address}"
+    printf("node pointer: %p\n", generic_list_find(list, 5, long int));
+    // "node pointer: (nil)"
 
     generic_list_destroy(list);
     return (0);
@@ -57,8 +61,10 @@ int main(void)
 
     generic_list_push_back(list, str1, char *);
 
-    printf("node pointer: %p\n", generic_list_find(list, str1, char *)); // "node pointer: {the first node address}"
-    printf("node pointer: %p\n", generic_list_find(list, str2, char *)); // "node pointer: (nil)"
+    printf("node pointer: %p\n", generic_list_find(list, str1, char *));
+    // "node pointer: {the first node address}"
+    printf("node pointer: %p\n", generic_list_find(list, str2, char *));
+    // "node pointer: (nil)"
 
     generic_list_destroy(list);
     return (0);
@@ -95,7 +101,8 @@ int main(void)
     generic_list_push_back(list, 27, int);
     generic_list_push_back(list, -4, int);
 
-    printf("node pointer: %p\n", generic_list_find_cmp(list, 5, int, &int_cmp)); // "node pointer: {the 1st node address}"
+    printf("node pointer: %p\n", generic_list_find_cmp(list, 5, int, &int_cmp));
+    // "node pointer: {the 1st node address}"
 
     generic_list_destroy(list);
     return (0);
@@ -177,8 +184,10 @@ int main(void)
 
     generic_list_push_back(list, str1, char *);
 
-    printf("node pointer: %p\n", generic_list_find_cmp(list, str1, char *, &list_str_cmp)); // "node pointer: {the first node address}"
-    printf("node pointer: %p\n", generic_list_find_cmp(list, str2, char *, &list_str_cmp)); // "node pointer: {the first node address}"
+    printf("node pointer: %p\n", generic_list_find_cmp(list, str1, char *, &list_str_cmp));
+    // "node pointer: {the first node address}"
+    printf("node pointer: %p\n", generic_list_find_cmp(list, str2, char *, &list_str_cmp));
+    // "node pointer: {the first node address}"
 
     generic_list_destroy(list);
     return (0);
