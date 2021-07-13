@@ -17,7 +17,7 @@ There is a second reason explained later in the wiki.
 ## Description
 These 3 macros are used to add a data in a generic list, returning an `int`.
 Will return `LIST_SUCCESS` for success, or `LIST_ERROR` in case of error
-### `generic_list_push_back`
+## `generic_list_push_back`
 Will put a data at the end of the list.
 ```c
 int main(void)
@@ -32,7 +32,7 @@ int main(void)
     return (0);
 }
 ```
-### `generic_list_push_front`
+## `generic_list_push_front`
 Will put a data at the beginning of the list.
 ```c
 int main(void)
@@ -47,7 +47,7 @@ int main(void)
     return (0);
 }
 ```
-### `generic_list_insert`
+## `generic_list_insert`
 Will put a data at a given index.
 The data will take place at that index.
 ### Positive indexes:
