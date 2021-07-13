@@ -50,15 +50,15 @@ Will delete a node at a given index if a node is present at that index.
 ```c
 int main(void)
 {
-    list_t *list = generic_list_create(NULL); // Empty
+    string_list_t *list = string_list_create(); // Empty
 
-    generic_list_push_back(list, "5", char *);
-    generic_list_push_back(list, "27", char *);
-    generic_list_push_back(list, "-4", char *); // ("5") -> ("27") -> ("-4")
+    string_list_push_back(list, "5");
+    string_list_push_back(list, "27");
+    string_list_push_back(list, "-4"); // ("5") -> ("27") -> ("-4")
 
     /*
     All the list_pop result description will be the result just after
-    the last generic_push_back call.
+    the last string_push_back call.
     */
 
     list_pop(list, 0); // ("27") -> ("-4")
@@ -67,7 +67,7 @@ int main(void)
     list_pop(list, 3); // ("5") -> ("27") -> ("-4")
     list_pop(list, 999); // ("5") -> ("27") -> ("-4")
 
-    generic_list_destroy(list);
+    string_list_destroy(list);
     return (0);
 }
 ```
@@ -75,15 +75,15 @@ int main(void)
 ```c
 int main(void)
 {
-    list_t *list = generic_list_create(NULL); // Empty
+    string_list_t *list = string_list_create(); // Empty
 
-    generic_list_push_back(list, "5", char *);
-    generic_list_push_back(list, "27", char *);
-    generic_list_push_back(list, "-4", char *); // ("5") -> ("27") -> ("-4")
+    string_list_push_back(list, "5");
+    string_list_push_back(list, "27");
+    string_list_push_back(list, "-4"); // ("5") -> ("27") -> ("-4")
 
     /*
     All the list_pop result description will be the result just after
-    the last generic_push_back call.
+    the last string_push_back call.
     */
 
     list_pop(list, -1); // ("5") -> ("27")
@@ -92,7 +92,7 @@ int main(void)
     list_pop(list, -4); // ("5") -> ("27") -> ("-4")
     list_pop(list, -256); // ("5") -> ("27") -> ("-4")
 
-    generic_list_destroy(list);
+    string_list_destroy(list);
     return (0);
 }
 ```
