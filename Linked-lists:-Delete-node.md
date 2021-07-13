@@ -1,4 +1,4 @@
-# Generic linked lists - Delete node
+# Linked lists - Delete node
 ```c
 #define list_pop(list, index)
 #define list_pop_front(list)
