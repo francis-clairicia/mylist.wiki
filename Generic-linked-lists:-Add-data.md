@@ -15,7 +15,8 @@ And that's why I used macros. It is more intuitive to give a data and a type ins
 There is a second reason explained later in the wiki.
 
 ## Description
-These 3 macros are used to add a data in a generic list.
+These 3 macros are used to add a data in a generic list, returning an `int`.
+Will return `LIST_SUCCESS` for success, or `LIST_ERROR` in case of error
 ### `generic_list_push_back`
 Will put a data at the end of the list.
 ```c
