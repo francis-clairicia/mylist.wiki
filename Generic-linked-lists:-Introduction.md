@@ -11,6 +11,26 @@ So, in order to avoid bugs, it is recommended to make a list with the same data 
 ## Usage
 Here is a simple example:
 ```c
+#include <stdlib.h>
+#include <mylist/generic_list.h>
+
+int main(void)
+{
+    // Create a new list using generic_list_create
+    // For now, we'll give NULL as argument
+    list_t *list = generic_list_create(NULL);
+
+    /* Do some stuff */
+
+    // Delete the entire list
+    generic_list_destroy(list);
+    return (0);
+}
+```
+
+## Data type
+As I say, a generic list can take any type of data at any moment.
+```c
 #include <stdio.h>
 #include <stdlib.h>
 #include <mylist/generic_list.h>
