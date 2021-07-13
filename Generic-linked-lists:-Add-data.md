@@ -18,6 +18,9 @@ There is a second reason explained later in the wiki.
 These 3 macros are used to add a data in a generic list, returning an `int`.
 Will return `LIST_SUCCESS` for success, or `LIST_ERROR` in case of error
 ## `generic_list_push_back`
+```c
+#define generic_list_push_back(list, data, type)
+```
 Will put a data at the end of the list.
 ```c
 int main(void)
@@ -33,6 +36,9 @@ int main(void)
 }
 ```
 ## `generic_list_push_front`
+```c
+#define generic_list_push_front(list, data, type)
+```
 Will put a data at the beginning of the list.
 ```c
 int main(void)
@@ -48,6 +54,9 @@ int main(void)
 }
 ```
 ## `generic_list_insert`
+```c
+#define generic_list_insert(list, index, data, type)
+```
 Will put a data at a given index.
 The data will take place at that index.
 ### Positive indexes:
