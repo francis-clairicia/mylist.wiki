@@ -7,7 +7,7 @@ list_t *generic_list_create(node_dtor_t destructor);
 ```
 The `generic_list_create` function will allocate a new list structure.
 
-### Node data destructor
+## Node data destructor
 The `destructor` must be a function to use to free a node data stored in the list when a node is destroyed (by `list_pop` for example).
 
 Because all the data stored in the list is allocated by `malloc` so:
@@ -21,7 +21,7 @@ is equivalent to:
 list_t *list = generic_list_create(&free);
 ```
 
-There is all the specifications about a `node_dtor_t` function below:
+There is all the specifications about a `node_dtor_t` function **for a generic list** below:
 - This function will take a pointer to the data allocated.
 - This function **MUST** `free` the given pointer.
 
