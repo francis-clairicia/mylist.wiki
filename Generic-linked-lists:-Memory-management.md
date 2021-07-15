@@ -40,7 +40,7 @@ list_t *list = generic_list_create(&free);
 ```
 
 There is all the specifications about a `node_dtor_t` function **for a generic list** below:
-- This function will take a pointer to the data allocated.
+- This function will take a pointer to the allocated data.
 - This function **MUST** `free` the given pointer.
 
 ```c
@@ -131,7 +131,7 @@ static int add_new_user(list_t *all_users, const char *name, unsigned int age, c
 
 static void destroy_user(user_t *user)
 {
-    printf("%s died at %u year(s)-old\n", user->name, user->age);
+    printf("%s died at %u year(s) old\n", user->name, user->age);
     free(user->name); // Free the data allocated by strdup()
     free(user->description); // Free the data allocated by strdup()
     free(user);
@@ -160,7 +160,7 @@ $> ./a.out
 Hello I'm John, the nth John on this Earth !
 Hello I'm Jack, the king of Soul !
 Hello I'm Franck, a simple guy !
-John died at 23 year(s)-old
-Jack died at 42 year(s)-old
-Franck died at 56 year(s)-old
+John died at 23 year(s) old
+Jack died at 42 year(s) old
+Franck died at 56 year(s) old
 ```
